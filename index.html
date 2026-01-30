@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AC1</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <!-- Bootstrap CSS -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+        .container {
+            max-width: 1500px;
+            /* margin: 1rem 2rem; */
+            padding: 1rem 2rem;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+        }
+        h2{
+            font-family: Comic Sans MS;
+        }
+    </style>
+</head>
+
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+    
+    <h1 class="text-center mt-2">Moving Objects and Object-Oriented Programming in Pygame</h1>
+    <div class="container mt-3">
+        <p>
+            In our previous class, we created shapes, a circle and a rectangle, but they were static (stayed in one place).
+<br><b>What if we want them to move around?</b>
+<br>We’ll need something more than just drawing once. We need a way to make the shape move while ensuring the screen displays that movement as it happens. That’s exactly what we’re going to figure out today: how to bring our shapes to life!
+
+        </p>
+    <h2 style="text-align: center;color: rgb(233, 101, 25)"><u>What are we going to create today?</u></h2>
+    <br>
+    
+    <ul style="font-size: 1.4rem;">
+        <li>Make the blue circle created in the previous class move across the screen</li>
+        <li>Add more circles with different colors, sizes, and speeds</li>
+        <li>Learn how to organize this using classes</li>
+        <li>Build the foundation for handling many moving objects in a game</li>
+
+    </ul>
+    <p>
+        Let’s begin!
+
+    </p>
+   <h2 style="text-align: center;color: rgb(233, 101, 25)"><u>Part 1: Making Circle Move</u></h2>
+   <p>
+    Let’s open the code we created in our previous class.
+    <br><img width="40%" src="./images/Image_1.png" alt="">
+    <br><br> <b>Output</b>
+    <br><img width="30%" src="./images/Image_2.png" alt="">
+   </p><br>
+   <p>
+    <b>Step 1: Creating Variables for Coordinates</b>
+<br>Our goal is to make the blue circle move to the right. To make that happen, we need to change its x-position continuously as the program runs. So, instead of using fixed numbers, we’ll create two variables, <b>x</b> and <b>y</b>, to store the circle’s coordinates.
+<br>Let’s set both x and y to 300 as the starting position, and use these variables inside pygame.draw.circle()
+<br><img width="38%" src="./images/Image_3.png" alt="">
+
+<br><br>
+<b>Step 2: Updating the Position</b>
+<br>Now, let’s try to move the circle by increasing its x coordinate. We'll add <b>x += 1</b> after drawing the circle to shift the circle slightly to the right.
+<br><img width="40%" src="./images/Image_4.png" alt="">
+
+
+
+<br><br>Let’s check the output.
+<br><b>Output</b>
+<br><img width="30%" src="./images/Image_5.png" alt="">
+
+
+<br><br><b>Step 3: Understanding Frames</b>
+<br><b style="color: red;">Why doesn't the circle move? </b>
+<br>Changing the position just once isn’t enough. To make something look like it's moving, we have to keep changing its position again and again, a little bit at a time. It’s just like a flipbook, where each page shows a slightly different picture, and when you flip through them quickly, it looks like the image is moving.
+<br>In Pygame, every time the screen updates with a new drawing, it's called a <b style="color: blueviolet;">frame</b>. And when many frames are shown one after another quickly, we get smooth animation, just like a flipbook.
+<br>Now that we understand this, let’s fix our code so that a new frame is created every time the loop runs.
+
+
+<br><br><b>Step  4: Making the Circle Move Repeatedly</b>
+<br>To create multiple frames and show smooth motion, we need to run the drawing and position-updating code again and again. 
+<br>Let’s move both <b>x += 1</b> and <b>pygame.draw.circle()</b> inside the while loop.
+<br><img width="40%" src="./images/Image_6.png" alt="">
+<br><br>Let’s check the output.
+
+<br><b>Output:</b>
+<br><img width="30%" src="./images/Image_7.png" alt="">
+<br><br><b style="color: red;">Why don’t we see the circle anymore?</b>
+<br>Even though we’re repeatedly increasing the position and drawing the circle inside the loop, we’re not updating the display each time. Pygame only shows what’s on the screen when we call pygame.display.update(), and right now, that’s still outside the loop.
+
+
+
+
+<br><br><b>Step 5: Updating the Screen Continuously</b>
+<br>Let’s move <b>pygame.display.update()</b> inside the loop so that the display is updated in every frame.
+<br><img width="40%" src="./images/Image_8.png" alt="">
+<br><br>Let’s check the output.
+
+<br><b>Output:</b>
+<br><img width="65%" src="./images/Image_9.gif" alt="">
+<br><br>The circle is moving now, but it's leaving a trail behind!
+<br><b style="color: red;">Why is that happening?</b>
+<br>Because we’re drawing a new circle at a new position again and again, but we never erase the old ones. That’s why all the circles stay on the screen and create a trail.
+
+
+
+
+<br><br><b>Step 6: Clearing the Old Drawings</b>
+<br>To remove the trail, we need to clear the screen in every frame before we draw the updated circle.
+<br>Let’s move <b>screen.fill()</b> inside the loop. This ensures the old frame is wiped clean before the next one is drawn.
+<br><b style="color: red;">Note</b>: We should place <b>screen.fill()</b> at the beginning of the loop, before any shapes, text, or images are drawn. That way, each time the loop runs, the screen is first cleared and then the updated elements are drawn on top of a fresh background.
+<br><img width="40%" src="./images/Image_10.png" alt="">
+<br><br>Let’s check the output.
+
+
+
+
+
+
+
+<br><b>Output:</b>
+<br><img width="65%" src="./images/Image_11.gif" alt="">
+
+<br>Perfect! Now we have a smooth-moving circle without any trail.
+<br>The circle moves too fast. Let’s fix that by incrementing x by 0.2 in each frame.
+<br><img width="40%" src="./images/Image_12.png" alt="">
+
+<br><br>Let’s check the output.
+<br><b>Output:</b>
+<br><img width="65%" src="./images/Image_13.gif" alt="">
+<br><br><b>Where’s the rectangle?</b>
+<br>Since we’re clearing the screen in every frame, the rectangle drawn outside the loop is erased immediately after the first frame. To make it visible again, we need to draw the rectangle in every frame, just like we do with the circle.
+<br>Let’s move <b>pygame.draw.rect()</b> inside the loop, after screen.fill() and before pygame.display.update().
+<br><img width="40%" src="./images/Image_14.png" alt="">
+
+<br><br>Let’s check the output.
+<br><b>Output:</b>
+<br><img width="65%" src="./images/Image_15.gif" alt="">
+   </p>
+
+   <br>
+   <h2 style="text-align: center;color: rgb(233, 101, 25)"><u>Part 2: Managing Multiple Circles with OOP</u></h2>
+   <p>
+    What if we want to create multiple circles, each with different:
+   </p>
+   <ul style="font-size: 1.4rem;">
+    <li>Positions (x, y coordinates)</li>
+    <li>Colors</li>
+    <li>Radii</li>
+   </ul>
+   <p>
+    Creating separate variables for each circle would be chaotic:
+<br>x1, y1, color1, radius1 = 100, 200, (255, 0, 0), 20
+<br>x2, y2, color2, radius2 = 200, 300, (0, 255, 0), 30
+<br>x3, y3, color3, radius3 = 300, 150, (0, 0, 255), 10
+<br>This approach gets chaotic as the number of circles grows. It’s harder to manage, harder to extend, and definitely not how games or real projects are built.
+<br>We can solve this problem by creating a <b>Circle</b> class that holds all the properties and behaviors of a circle.
+
+
+<br><br><b>Step 1: Creating a Circle class</b>
+<br>Let's create a class to represent our moving circles.
+<br><img width="25%" src="./images/Image_16.png" alt="">
+<br><br><b>Step 2: Initializing Circle Properties and Creating an Object</b>
+<br>Let’s create an __init__() method that takes in four parameters — x, y, color, and radius. Inside the method, we’ll initialize (or store) these values as properties of the object, so that each circle knows its position, color, and size.
+<br><img width="40%" src="./images/Image_17.png" alt="">
+<br><br>Now, let’s create an object of this class. We’ll make a circle at position (100, 100), with yellow(255, 255, 0) color and a radius of 50.
+<br><img width="40%" src="./images/Image_18.png" alt="">
+
+<br><br><b>Step 3: Making the Object Print-Friendly with __str__() Method</b>
+<br>When we print an object in Python using print(object_name), the default output isn’t very useful. It usually just shows the object’s type and memory address.
+<br>Let’s print the object:
+<br><img width="40%" src="./images/Image_19.png" alt="">
+<br><br>Let’s check the output.
+<br><b>Output:</b>
+<br><img width="60%" src="./images/Image_20.png" alt="">
+<br><br>This doesn't give us much information about our circle object.
+<br>To control what gets displayed when we print an object, we can define a special method in our class called <b style="color: blueviolet;">__str__()</b>.
+
+
+
+<br><br><b style="color: red;">What is __str__()?</b>
+<br>__str__() is a built-in method in Python that you define inside your class. It is used to control what gets printed when you display an object using the print() function. 
+<br>You define __str__() like any other method in your class. It should return a string that clearly describes the object in a way that's easy to read. When you print the object, Python automatically uses this method and shows the string it returns.
+<br><b style="color: rgb(55, 166, 55);"><u>Syntax:</u></b>
+<br>def __str__(self):
+   <br> return "A string that describes the object"
+<br>Let’s now add the __str__() method to our class that returns a string that includes the circle’s x and y position, its color, and radius, so that whenever we print the object, we get a clear, readable description of what it contains.
+<br><img width="50%" src="./images/Image_21.png" alt="">
+<br><br>Let’s check the terminal and see what is displayed.
+<br><b>Output:</b>
+<br><img width="60%" src="./images/Image_22.png" alt="">
+<br>Much better! Now we can see all the properties of our circle.
+
+
+<br><br><b>Step 4: Adding a draw() Method to the Class</b>
+<br>Now that our class holds all the information about a circle, let’s add the drawing logic into the class itself.
+<br>We’ll create a draw() method that displays the circle on the screen using its position, color, and radius.
+<br>Let’s add the method.
+<br><img width="50%" src="./images/Image_23.png" alt="">
+<br>Let’s also update our while loop:
+
+   </p>
+   <ul style="font-size: 1.4rem;">
+    <li>Remove the <b>pygame.draw.circle()</b> and <b>x += 0.2</b></li>
+    <li>Replace it with obj.draw() to draw the circle</li>
+    <img width="40%" src="./images/Image_24.png" alt="">
+   </ul>
+   <p>
+    Let’s check the output.
+<br><b>Output:</b>
+<br><img width="30%" src="./images/Image_25.png" alt="">
+<br>A yellow circle of radius 50 appears at (100,100)
+   </p>
+   <p>
+    <b>Step 5: Adding a move() Method to the Class</b>
+<br>Now that our object can draw itself on the screen, let’s teach it how to move.
+<br>We’ll do this by adding a <b>move()</b> method inside our class. This method will update the position of the circle by increasing its x-coordinate, just as we did earlier with x += 0.2.
+<br><img width="50%" src="./images/Image_26.png" alt="">
+<br>Let’s call the move() method inside the while loop.
+<br><img width="40%" src="./images/Image_27.png" alt="">
+
+
+<br><br>Let’s check the output.
+<br><b>Output:</b>
+<br><img width="65%" src="./images/Image_28.gif" alt="">
+<br><br><b>Step 6: Handling Multiple Circles with a List</b>
+<br>Now comes the real power of classes! We can easily create multiple circles with different positions, colors, and sizes, and manage them all together!
+<br>But first, let’s remove the following lines from our code:
+
+   </p>
+   <ul style="font-size: 1.4rem;">
+    <li>
+        The line where we created a single object:
+<br><b>obj = Circle(100, 100, (255, 255, 0), 50)</b>
+
+    </li>
+    <li>
+        The line where we print the object:
+<br><b>print(obj)</b>
+
+    </li>
+    <li>
+        And also the lines where we were calling its methods:
+<br><b>obj.draw()</b> and <b>obj.move()</b>
+    </li>
+    <img width="40%" src="./images/Image_29.png" alt="">
+   </ul>
+   <p>
+    Now, instead of making separate variables, let’s store all our circle objects in a list named <b>circles</b>.
+<br>circles = [
+    <br>Circle(100, 200, (255, 0, 0), 20),
+    <br>Circle(200, 300, (0, 255, 0), 30),
+    <br>Circle(300, 150, (0, 0, 255), 10)
+<br>]
+<br><img width="40%" src="./images/Image_30.png" alt="">
+
+
+<br>Each element in this list is an object of the Circle class, with its own position, color, and size.
+
+
+<br><br><b>Step 7: Drawing and Moving All Circles in Every Frame</b>
+<br>Now that we have a list of circles, we want all of them to be drawn and moved in every frame, just like we did earlier for the single object.
+<br>Let’s add a <b>for loop</b> inside our <b>while loop</b> to go through each circle in the list and call its <b>draw()</b> and <b>move()</b> methods.
+<br><img width="40%" src="./images/Image_31.png" alt="">
+<br><br>Let’s check the output.
+
+<br><b>Output:</b>
+<br><img width="60%" src="./images/Image_32.gif" alt="">
+
+<br><br><b>Complete Code</b>
+<br><img width="45%" src="./images/Image_33.png" alt="">
+   </p>
+    </div>
+
+        <!-- Modals -->
+        
+        
+        
+
+     <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+        <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+
+</html>
